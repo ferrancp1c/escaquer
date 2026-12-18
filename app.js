@@ -118,7 +118,7 @@ function remove(id) {
 function render() {
   const app = $('#app');
   const dot = cfg.url ? `<span class="sync-dot" style="background:${cfg.syncError ? 'var(--roig-viu)' : (dirtyCount() ? 'var(--mostassa)' : '#3E9B5C')}"></span>` : '';
-  let html = `<div class="scroll" id="scroll"><div class="band"><button class="gear" data-a="settings" aria-label="Configuració">${IC.gear}${dot}</button></div>`;
+  let html = `<div class="scroll" id="scroll"><div class="band"><button class="gear${cfg.user ? ' with-user' : ''}" data-a="settings" aria-label="Configuració${cfg.user ? ' · usuari ' + esc(cfg.user) : ''}">${cfg.user ? `<span class="who">${esc(cfg.user)}</span>` : ''}${IC.gear}${dot}</button></div>`;
   if (S.tab === 'diari') html += viewDiari();
   else if (S.tab === 'pendents') html += viewPendents();
   else html += viewResum();
@@ -150,7 +150,7 @@ function viewDiari() {
   const n = new Date();
   const thisMonth = all.filter(i => { const d = parseISO(i.date); return d.y === n.getFullYear() && d.m === n.getMonth(); }).length;
   let h = `<div class="head"><h1>Hola! Què toca?</h1><div class="row"><span class="pill">${cap(MESOS[n.getMonth()])}</span>` +
-    `<span>${cfg.user ? esc(cfg.user) + ' · ' : ''}${all.length ? `${thisMonth} ${thisMonth === 1 ? 'vista' : 'vistes'} · ${pendents().length} pendents` : 'Encara res per ací'}</span></div></div>`;
+    `<span>${all.length ? `${thisMonth} ${thisMonth === 1 ? 'vista' : 'vistes'} · ${pendents().length} pendents` : 'Encara res per ací'}</span></div></div>`;
   if (!all.length) return h + emptyHTML('stack', 'Encara no has apuntat res', 'Quan acabes una peli, una sèrie o un llibre, apunta-ho ací i dona-li estrelles.', 'Afegir la primera', 'new-entry');
   return h + filtersHTML() + `<div class="list" id="list">${listDiari()}</div>`;
 }
@@ -175,7 +175,7 @@ function viewPendents() {
   const all = pendents();
   let oldest = '';
   if (all.length) { const o = all.map(i => i.addedAt).sort()[0]; const d = parseISO(o); if (d.y) oldest = `La més antiga: ${MESOS[d.m]}${d.y !== new Date().getFullYear() ? ' ' + d.y : ''}`; }
-  let h = `<div class="head"><h1>Per a després</h1><div class="row"><span class="pill">${all.length} esperant</span><span>${cfg.user ? esc(cfg.user) + (oldest ? ' · ' : '') : ''}${oldest}</span></div></div>`;
+  let h = `<div class="head"><h1>Per a després</h1><div class="row"><span class="pill">${all.length} esperant</span><span>${oldest}</span></div></div>`;
   if (!all.length) return h + emptyHTML('book', 'No tens res pendent', 'Apunta ací les pelis, sèries i llibres que vulgues vore o llegir més endavant.', 'Afegir un pendent', 'new-pend');
   return h + filtersHTML() + `<div class="list" id="list">${listPend()}</div>`;
 }

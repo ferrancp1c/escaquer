@@ -1,5 +1,5 @@
 // Escaquer: fa que l'app s'obriga sense connexió.
-const VERSION = 'escaquer-v1';
+const VERSION = 'escaquer-v3';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

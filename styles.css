@@ -18,6 +18,8 @@ input::placeholder,textarea::placeholder{color:#7A5A60}
 .band{height:calc(120px + var(--top));flex:none;background:repeating-conic-gradient(var(--bordeus) 0 25%,var(--crema) 0 50%) 0 var(--top)/44px 44px;position:relative}
 .band.short{height:calc(44px + var(--top))}
 .gear{position:absolute;right:14px;top:calc(var(--top) + 12px);width:40px;height:40px;border-radius:50%;border:2px solid var(--bordeus);background:var(--crema);display:flex;align-items:center;justify-content:center}
+.gear.with-user{width:auto;height:40px;border-radius:20px;padding:0 9px 0 14px;gap:8px}
+.gear .who{font:800 italic 15px var(--serif);color:var(--bordeus);max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sync-dot{position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;border:2px solid var(--crema)}
 .head{margin:-64px 22px 0;position:relative;padding:16px 18px 14px;border-radius:22px;background:var(--crema);border:2.5px solid var(--bordeus);box-shadow:5px 5px 0 var(--cel)}
 .head h1{margin:0;font:900 italic 34px/1 var(--serif)}
